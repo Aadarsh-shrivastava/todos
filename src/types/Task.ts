@@ -1,7 +1,7 @@
 export type Task = {
   createdAt?: Date;
   id: number | string;
-  isDone: boolean;
+  completed: boolean;
   modifiedAt?: Date;
-  name: string;
+  title: string;
 };
