@@ -10,33 +10,33 @@ export interface TaskListItemHandle {
 
 interface TaskListItemProps {
   task: Task;
-  handleDelete: (taskId: string | number) => void;
-  handleUpdate: (task: Task) => void;
+  onDelete: (taskId: string | number) => void;
+  onUpdate: (task: Task) => void;
 }
 
 export const TaskListItem = ({
   task,
-  handleDelete,
-  handleUpdate,
+  onDelete,
+  onUpdate,
 }: TaskListItemProps) => {
-  const [newTaskName, setNewTaskName] = useState<string>(task.name);
+  const [newTaskName, setNewTaskName] = useState<string>(task.title);
   const [isEditing, setIsEditing] = useState<boolean>(false);
 
   const handleCheck = (updatedTask: Task) => {
-    handleUpdate({ ...task, isDone: !updatedTask.isDone });
+    onUpdate({ ...task, completed: !updatedTask.completed });
   };
 
   const handleSave = (newTaskName: string, task: Task) => {
-    if (newTaskName.trim() && newTaskName !== task.name) {
-      handleUpdate({ ...task, name: newTaskName });
+    if (newTaskName.trim() && newTaskName !== task.title) {
+      onUpdate({ ...task, title: newTaskName });
     } else {
-      setNewTaskName(task.name);
+      setNewTaskName(task.title);
     }
     setIsEditing(false);
   };
 
   const handleEdit = () => {
-    if (!task.isDone) {
+    if (!task.completed) {
     setIsEditing(true);
     };
   };
@@ -45,7 +45,7 @@ export const TaskListItem = ({
     <div className="task-list-item">
       <div className="list-item-title-checkbox">
         <input
-          checked={task.isDone}
+          checked={task.completed}
           className="checkbox"
           data-testid={`task-list-item-checkbox-${task.id}`}
           type="checkbox"
@@ -69,7 +69,7 @@ export const TaskListItem = ({
             />
           ) : (
             <span
-              className={`task-name ${task.isDone ? "strike-through" : ""}`}
+              className={`task-name ${task.completed ? "strike-through" : ""}`}
               data-testid={`task-list-item-span-${task.id}`}
             >
               {newTaskName}
@@ -77,14 +77,14 @@ export const TaskListItem = ({
           )}
         </div>
       </div>
-      {handleDelete && (
+      {onDelete && (
         <div className="task-list-buttons">
           <img
             alt="Delete task"
             className="bin-icon unselectable"
             data-testid={`task-list-item-bin-${task.id}`}
             src={bin}
-            onClick={() => handleDelete(task.id)}
+            onClick={() => onDelete(task.id)}
           />
         </div>
       )}

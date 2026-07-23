@@ -7,6 +7,6 @@ export type List = {
   id: Id;
   modifiedAt?: Date;
   name: string;
-  taskCount: number;
+  itemCount: number;
   tasks: Task[];
 };
