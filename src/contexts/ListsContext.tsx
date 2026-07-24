@@ -7,9 +7,9 @@ interface ListsContextProps {
   currentListId: Id | undefined | null;
   updateCurrentListId: (id: Id | undefined | null) => void;
   addList: (list: List) => void;
-  addTask: (listId: Id, task: Task) => void;
+  createTask: (listId: Id, task: Task) => void;
   deleteList: (id: Id) => void;
-  deleteTask: (listId: Id, taskId: Id) => void;
+  deleteTask: (args: { listId: Id; taskId: Id }) => void;
   lists: List[];
   updateList: (updatedList: List) => void;
   updateTask: (listId: Id, updatedTask: Task) => void;
@@ -56,12 +56,12 @@ export const ListsProvider = ({ children }: { children: React.ReactNode }) => {
       setCurrentListId(updatedLists.length ? updatedLists[0].id : undefined);
   };
 
-  const addTask = (listId: Id, task: Task): void => {
+  const createTask = (listId: Id, task: Task): void => {
     const updatedLists = lists.map((list) =>
       list.id === listId
         ? {
             ...list,
-            taskCount: list.taskCount + 1,
+            itemCount: list.itemCount + 1,
             tasks: [task, ...list.tasks],
           }
         : list
@@ -87,12 +87,12 @@ export const ListsProvider = ({ children }: { children: React.ReactNode }) => {
     saveToLocalStorage(updatedLists);
   };
 
-  const deleteTask = (listId: Id, taskId: Id) => {
+  const deleteTask = ({ listId, taskId }: { listId: Id; taskId: Id }) => {
     const updatedLists = lists.map((list) =>
       list.id === listId
         ? {
             ...list,
-            taskCount: list.taskCount - 1,
+            itemCount: list.itemCount - 1,
             tasks: list.tasks.filter((task) => task.id !== taskId),
           }
         : list
@@ -117,7 +117,7 @@ export const ListsProvider = ({ children }: { children: React.ReactNode }) => {
     <ListsContext.Provider
       value={{
         addList,
-        addTask,
+        createTask,
         currentListId,
         deleteList,
         deleteTask,
@@ -133,10 +133,10 @@ export const ListsProvider = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export const useLists = () => {
+export const useTodoLists = () => {
   const context = useContext(ListsContext);
   if (!context) {
-    throw new Error("useLists must be used within a ListsProvider");
+    throw new Error("useTodoLists must be used within a ListsProvider");
   }
   return context;
 };
