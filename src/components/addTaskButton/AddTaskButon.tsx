@@ -2,15 +2,15 @@ import React from "react";
 import "./AddTaskButton.css";
 
 interface AddTaskButtonProps {
-  onAddTaskClick: () => void;
+  onClick: () => void;
 }
 
-export const AddTaskButton = ({ onAddTaskClick }: AddTaskButtonProps) => {
+export const AddTaskButton = ({ onClick }: AddTaskButtonProps) => {
   return (
     <button
       className="fab-button"
       data-testid={"add-task-button"}
-      onClick={onAddTaskClick}
+      onClick={onClick}
     >
       +
     </button>
